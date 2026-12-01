@@ -1,0 +1,57 @@
+@using MealOrderCollection.Models
+@model MealOrderCollection.Models.MealOrder
+
+@{
+    ViewData["Title"] = "Collect Meal";
+}
+
+<h2>Collect a Meal Order</h2>
+
+<p>Please enter your <strong>Order ID</strong> below to collect your prepared meal from the cafeteria.</p>
+
+@* Display error or warning message if something went wrong *@
+@if(ViewBag.ErrorMessage != null)
+{
+    <div class="alert-error">
+        <strong>Warning:</strong> @ViewBag.ErrorMessage
+    </div>
+}
+
+@* Display confirmation and order details when a meal is successfully collected *@
+@if(ViewBag.SuccessMessage != null)
+{
+    var collectedOrder = ViewBag.CollectedOrder as MealOrderCollection.Models.MealOrder;
+    <div class="alert-success">
+        <strong>Success!</strong> @ViewBag.SuccessMessage
+        @if (collectedOrder != null)
+        {
+            <hr style="border: 0; border-top: 1px solid lightblue; margin: 10px 0;" />
+            <p style="margin: 5px 0;"><strong>Order ID:</strong> @collectedOrder.OrderID</p>
+            <p style="margin: 5px 0;"><strong>Student Name:</strong> @collectedOrder.StudentName</p>
+            <p style="margin: 5px 0;"><strong>Meal Name:</strong> @collectedOrder.MealName</p>
+            <p style="margin: 5px 0;"><strong>Collected At:</strong> @collectedOrder.CollectedAt?.ToString("dd.MM.yyyy HH:mm")</p>
+            <p style="margin-top: 12px; margin-bottom: 0;">
+                <a href="/Home/OrderDetails/@collectedOrder.OrderID" class="btn btn-small">View Order Details &rarr;</a>
+            </p>
+        }
+    </div>
+}
+
+@* Post form that sends the entered OrderID to the HomeController Collection action *@
+<form method="post" action="/Home/Collection" class="info-box" style="max-width: 500px;">
+    <div style="margin-bottom: 15px;">
+        <label for="OrderID" style="display: block; font-weight: bold; color: darkblue; margin-bottom: 8px;">Order ID:</label>
+
+        @* Sends the entered value directly to MealOrder.OrderID in the controller (Model Binding) *@
+        <input type="text" id="OrderID" name="OrderID" placeholder="e.g., O002" required style="width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid blue; border-radius: 4px;" />
+    </div>
+
+    <button type="submit" class="btn">Collect Meal</button>
+</form>
+
+<br />
+
+<div style="margin-top: 20px;">
+    <a href="/" class="btn btn-dark">Back to Home Page</a>
+    <a href="/Home/AllOrders" class="btn" style="margin-left: 10px;">View All Orders</a>
+</div>

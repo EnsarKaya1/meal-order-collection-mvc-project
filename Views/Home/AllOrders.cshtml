@@ -1,0 +1,56 @@
+@model List<MealOrderCollection.Models.MealOrder>
+
+@{
+    ViewData["Title"] = "All Meal Orders";
+}
+
+<h2>List of All Meal Orders</h2>
+
+@* Show the total number of meal orders passed via ViewBag *@
+<div class="info-box">
+    <p style="margin: 0;"><strong>Total Number of Meal Orders:</strong> @ViewBag.TotalOrdersCount</p>
+</div>
+
+@* Table listing all meal orders with their status and detail links *@
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Student Name</th>
+            <th>Meal Name</th>
+            <th>Collection Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td><strong>@order.OrderID</strong></td>
+                <td>@order.StudentName</td>
+                <td>@order.MealName</td>
+                @* Show status as 'Collected' or 'Not Collected' *@
+                <td>
+                    @if (order.Collected)
+                    {
+                        <span class="badge-collected">Collected</span>
+                    }
+                    else
+                    {
+                        <span class="badge-uncollected">Not Collected</span>
+                    }
+                </td>
+
+                @* Link that navigates to the collection information page for this specific Order ID *@
+                <td>
+                    <a href="/Home/OrderDetails/@order.OrderID" class="btn btn-small">Collection Info</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<a href="/" class="btn btn-dark">Back to Home Page</a>

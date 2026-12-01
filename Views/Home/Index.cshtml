@@ -1,0 +1,55 @@
+@model List<MealOrderCollection.Models.MealOrder>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="info-box">
+    @* Display cafeteria name and today's date using ViewBag *@
+    <h2>Welcome to @ViewBag.CafeteriaName</h2>
+    <p><strong>Today's Date:</strong> @ViewBag.CurrentDate</p>
+
+    @* Display the count of collected meal orders using ViewData *@
+    <p style="margin-bottom: 0;"><strong>Number of Collected Meal Orders:</strong> @ViewData["CollectedCount"]</p>
+</div>
+
+@* Navigation buttons to the Meal Collection page and All Orders page *@
+<div style="margin-bottom: 25px;">
+    <a href="/Home/Collection" class="btn">Collect a Meal</a>
+    <a href="/Home/AllOrders" class="btn btn-dark" style="margin-left: 10px;">View All Orders</a>
+</div>
+
+<hr />
+
+<h3>Collected Meal Orders</h3>
+
+@* Table showing all collected meal orders *@
+@if (Model != null && Model.Any())
+{
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+        <thead style="background-color: #f2f2f2;">
+            <tr>
+                <th>Order ID</th>
+                <th>Student Name</th>
+                <th>Meal Name</th>
+                <th>Collected At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderID</td>
+                    <td>@order.StudentName</td>
+                    <td>@order.MealName</td>
+                    <td>@order.CollectedAt?.ToString("g")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No meal orders have been collected yet.</p>
+}

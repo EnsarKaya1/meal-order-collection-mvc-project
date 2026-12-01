@@ -1,0 +1,196 @@
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        @* Dynamic page title passed from each view via ViewData *@
+        <title>@ViewData["Title"] - Cafeteria Meal System</title>
+
+        @* CSS styling for clean page layout *@
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: aliceblue;
+                color: #222;
+            }
+
+            header {
+                background-color: darkblue;
+                padding: 18px 30px;
+                border-bottom: 4px solid blue;
+            }
+
+            nav {
+                max-width: 950px;
+                margin: 0 auto;
+            }
+
+            nav a {
+                margin-right: 20px;
+                text-decoration: none;
+                color: white;
+                font-weight: bold;
+                font-size: 16px;
+                padding: 8px 14px;
+                border-radius: 4px;
+            }
+
+            nav a:hover {
+                background-color: blue;
+            }
+
+            main {
+                max-width: 950px;
+                min-height: 420px;
+                margin: 30px auto;
+                padding: 25px 30px;
+                background-color: white;
+                border: 1px solid lightblue;
+                border-radius: 8px;
+            }
+
+            h2, h3 {
+                color: darkblue;
+                margin-top: 0;
+            }
+
+            .info-box {
+                background-color: aliceblue;
+                border: 1px solid lightblue;
+                border-left: 5px solid darkblue;
+                padding: 15px 20px;
+                margin-bottom: 20px;
+                border-radius: 5px;
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 10px 18px;
+                background-color: blue;
+                color: white;
+                text-decoration: none;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .btn:hover {
+                background-color: darkblue;
+            }
+
+            .btn-dark {
+                background-color: darkblue;
+            }
+
+            .btn-dark:hover {
+                background-color: royalblue;
+            }
+
+            .btn-small {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 15px;
+                background-color: white;
+            }
+
+            th {
+                background-color: darkblue;
+                color: white;
+                padding: 12px;
+                text-align: left;
+                border: 1px solid darkblue;
+            }
+
+            td {
+                padding: 10px 12px;
+                border: 1px solid lightblue;
+            }
+
+            tbody tr:nth-child(even) {
+                background-color: aliceblue;
+            }
+
+            tbody tr:hover {
+                background-color: lightblue;
+            }
+
+            .badge-collected {
+                background-color: lightblue;
+                color: darkblue;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .badge-uncollected {
+                background-color: mistyrose;
+                color: darkred;
+                border: 1px solid lightcoral;
+                padding: 4px 10px;
+                border-radius: 4px;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .alert-error {
+                padding: 12px 15px;
+                margin-bottom: 15px;
+                background-color: mistyrose;
+                color: darkred;
+                border: 1px solid red;
+                border-radius: 5px;
+                max-width: 500px;
+            }
+
+            .alert-success {
+                padding: 15px;
+                margin-bottom: 15px;
+                background-color: aliceblue;
+                color: darkblue;
+                border: 2px solid blue;
+                border-radius: 5px;
+                max-width: 500px;
+            }
+
+            footer {
+                background-color: darkblue;
+                color: white;
+                margin-top: 40px;
+                padding: 15px;
+                border-top: 4px solid blue;
+                font-size: 14px;
+                text-align: center;
+            }
+        </style>
+    </head>
+
+    <body>
+        @* Top navigation bar with links to main pages *@
+        <header>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/Home/AllOrders">All Orders</a>
+                <a href="/Home/Collection">Collect Meal</a>
+            </nav>
+        </header>
+
+        @* Main content area where individual views will be rendered *@
+        <main>
+            @RenderBody()
+        </main>
+
+        @* Footer section displaying developer's name *@
+        <footer>
+            <p>Developed by: Ensar Kaya</p>
+        </footer>
+    </body>
+</html>

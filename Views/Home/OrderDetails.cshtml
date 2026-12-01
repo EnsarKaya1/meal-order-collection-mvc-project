@@ -1,0 +1,55 @@
+@model MealOrderCollection.Models.MealOrder
+
+@{
+    ViewData["Title"] = "Collection Information";
+}
+
+<h2>Meal Order Collection Information</h2>
+
+@* Check if the order was found in the repository *@
+@if (Model != null)
+{
+    <div class="info-box" style="max-width: 500px;">
+        <p><strong>Order ID:</strong> @Model.OrderID</p>
+        <p><strong>Student Name:</strong> @Model.StudentName</p>
+        <p><strong>Meal Name:</strong> @Model.MealName</p>
+        <p>
+            <strong>Collection Status:</strong>
+            @if (Model.Collected)
+            {
+                <span class="badge-collected"> Collected</span>
+            }
+            else
+            {
+                <span class="badge-uncollected"> Not Collected</span>
+            }
+        </p>
+
+        @* Display collection date/time if collected; otherwise display a clear message *@
+        <p style="margin-bottom: 0;">
+            <strong>Collection Date And Time:</strong>
+            @if (Model.Collected && Model.CollectedAt.HasValue)
+            {
+                <span style="color: darkblue; font-weight: bold;">@Model.CollectedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+            }
+            else
+            {
+                <span style="color: red; font-weight: bold;">This meal has not been collected yet.</span>
+            }
+        </p>
+    </div>
+}
+else
+{
+    @* Error message if an invalid Order ID was entered in the URL *@
+    <div class="alert-error">
+        <strong>Error:</strong> Meal order not found.
+    </div>
+}
+
+<br />
+
+<div style="margin-top: 20px;">
+    <a href="/Home/AllOrders" class="btn">Back to All Orders</a>
+    <a href="/" class="btn btn-dark" style="margin-left: 10px;">Back to Home Page</a>
+</div>
